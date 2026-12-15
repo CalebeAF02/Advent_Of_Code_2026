@@ -25,7 +25,8 @@ func Executar() {
 	}
 
 	fmt.Println("\n\nResultado")
-	fmt.Printf("Resultado <%d>", resultado(tabelaFrequencia))
+	fmt.Printf("\nResultado Max: <%d>\n\n", max(tabelaFrequencia))
+	fmt.Printf("\nResultado Min: <%d>\n\n", min(tabelaFrequencia))
 
 }
 
@@ -124,7 +125,9 @@ func sort(original []*Contagem) bool {
 	return statusGeral
 }
 
-func resultado(ordenado []*Contagem) int {
+func max(ordenado []*Contagem) int {
+	fmt.Println("\n### Resultado Max ###")
+
 	n := len(ordenado)
 
 	fmt.Printf("\n V1: Valor(%d) | Quantidade(%d)", ordenado[n-1].valor, ordenado[n-1].quantidade)
@@ -133,8 +136,36 @@ func resultado(ordenado []*Contagem) int {
 	fmt.Printf("\n V2: Valor(%d) | Quantidade(%d)", ordenado[n-2].valor, ordenado[n-2].quantidade)
 	v2 := ordenado[n-2].valor
 
-	fmt.Printf("\n V3: Valor(%d) | Quantidade(%d)", ordenado[n-3].valor, ordenado[n-4].quantidade)
+	fmt.Printf("\n V3: Valor(%d) | Quantidade(%d)\n", ordenado[n-3].valor, ordenado[n-4].quantidade)
 	v3 := ordenado[n-3].valor
+
+	var resultado int
+
+	resultado = v1
+
+	fmt.Printf("\n V1(%d) * V2(%d)", v1, v2)
+	resultado *= v2
+	fmt.Printf(" = %d", resultado)
+
+	fmt.Printf("\n V1*V2(%d) * V3(%d)", resultado, v3)
+	resultado *= v3
+	fmt.Printf(" = %d\n\n", resultado)
+
+	valor := (v1 * v2 * v3)
+	return valor
+}
+
+func min(ordenado []*Contagem) int {
+	fmt.Println("### Resultado Min ###")
+
+	fmt.Printf("\n V1: Valor(%d) | Quantidade(%d)", ordenado[0].valor, ordenado[0].quantidade)
+	v1 := ordenado[0].valor
+
+	fmt.Printf("\n V2: Valor(%d) | Quantidade(%d)", ordenado[1].valor, ordenado[1].quantidade)
+	v2 := ordenado[1].valor
+
+	fmt.Printf("\n V3: Valor(%d) | Quantidade(%d)\n", ordenado[2].valor, ordenado[2].quantidade)
+	v3 := ordenado[2].valor
 
 	var resultado int
 
